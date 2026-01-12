@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manoj Food</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fffaf4;
+      overflow-x: hidden;
+    }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      z-index: 9999;
+    }
+
+    .spinner {
+      width: 80px;
+      height: 80px;
+      border: 8px solid rgba(255,255,255,0.3);
+      border-top: 8px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #ff4e50;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h1 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li {
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li:hover {
+      color: #ffe082;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 60vh;
+      background: url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      background: rgba(0,0,0,0.5);
+      padding: 20px 40px;
+      border-radius: 10px;
+    }
+
+    /* ===== MENU ===== */
+    .menu {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .menu h2 {
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #ff4e50;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .food-card h3 {
+      padding: 15px;
+      color: #333;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <h1>Manoj Food</h1>
+    <p>Cooking happiness...</p>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Manoj Food</h1>
+    <ul>
+      <li>Home</li>
+      <li>Menu</li>
+      <li>Contact</li>
+      <li>More</li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Delicious Food Delivered Fresh 🍕</h2>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu">
+    <h2>Our Special Menu</h2>
+    <div class="food-grid">
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" />
+        <h3>Cheese Pizza</h3>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" />
+        <h3>Classic Burger</h3>
+      </div>
+
+      <div class="food-card">
+        <img src="../../../assests/images/biryani.jpg" />
+        <h3>Spicy Biryani</h3>
+      </div>
+
+      <div class="food-card">
+        <img src="../../../assests/images/noodles.jpg" />
+        <h3>Chinese Noodles</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Manoj Food | Taste the Magic ✨</p>
+  </footer>
+
+  <!-- JS FOR LOADER -->
+  <script>
+    window.onload = function () {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+      }, 2000);
+    };
+  </script>
+
+</body>
+</html>
